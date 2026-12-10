@@ -738,7 +738,7 @@ var CONFIG = {
   IMAGE_API: "",
   // ② Apps Script 밖(예: GitHub Pages)에 올릴 때만, Apps Script 웹앱 주소(/exec)를 넣으세요.
   SUBMIT_URL: "",
-  MAX_IMAGES: 3,                       // 1인당 AI 그림 횟수
+  MAX_IMAGES: 2,                       // 1인당 AI 그림 횟수
   STORE_KEY: "welly_ai_career_low_v2",
   CERT: { nameX: 430, nameY: 503, monthX: 515, dayX: 635, dateY: 928 } // 수료증 글자 위치(1000px 기준)
 };
@@ -768,7 +768,7 @@ var S = load() || fresh();
 (function(){ var f=fresh(); for(var k in f){ if(S[k]===undefined) S[k]=f[k]; } })(); /* 예전 저장본에 새 항목 채우기 */
 function fresh(){ return {step:0,nick:"",code:"",quiz:{},interests:[],talent:null,goal:null,ranked:null,page:0,shown:[],job:null,asked:false,
   img:{who:"any",face:"smile",place:"work",style:"d3"}, gens:[], used:0, pick:null, drawing:null, pledge:null, sent:false,
-  quizFirst:{}, chkKey:"", links:[], linkDone:false, fakeDone:false, fakeFirst:null, post:{}, postFirst:{}}; }
+  quizFirst:{}, chkKey:"", links:[], linkDone:false, fakeDone:false, fakeFirst:null, post:{}, postFirst:{}, day:""}; }
 function load(){ try{ var s=JSON.parse(localStorage.getItem(CONFIG.STORE_KEY)); return s&&s.img?s:null; }catch(e){ return null; } }
 function save(){ try{ localStorage.setItem(CONFIG.STORE_KEY, JSON.stringify(S)); }catch(e){ try{ S.drawing=null; localStorage.setItem(CONFIG.STORE_KEY, JSON.stringify(S)); }catch(e2){} } }
 
@@ -1064,6 +1064,9 @@ function makeCard(){
 }
 /* 수료증: 배경 그림 없이 코드로 그려서 글씨체·재단명·날짜를 깔끔하게 맞춤 (PT 색상) */
 var CERT_TEXT=["위 학생은 ‘한국암웨이 미래재단 AI 진로 과정’을","이수하며 미래 사회를 이끌어 갈 역량을","성실히 쌓았습니다.","새로운 미래를 향한 소중한 시작을 축하하며,","배움의 열정을 잊지 않고","멋지게 성장해 나가길 바라는 마음을 담아","이 수료증을 드립니다."];
+/* 활동한 날: 학생이 처음 [시작하기]를 누른 날을 기기에 저장해 두고 수료증에 써요 (다른 날 다시 열어도 그대로) */
+function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function dayText(s){ var p=String(s||todayStr()).split("-"); return p[0]+"년  "+(+p[1])+"월  "+(+p[2])+"일"; }
 function makeCert(name){
   var keys=["welly_promise","kimi_medal","welly_hooray","kimi_front","logo"];
   return Promise.all([fontsReady()].concat(keys.map(function(k){ return loadImg(imgSrc(k)); }))).then(function(r){
@@ -1090,7 +1093,7 @@ function makeCert(name){
     x.textAlign="center"; x.fillStyle="#4A3B32"; x.font="600 31px Pretendard";
     CERT_TEXT.forEach(function(t,i){ x.fillText(t,W/2,560+i*52+(i>=3?16:0)); });
     /* 날짜 */
-    x.font="46px Jua"; x.fillStyle="#4A3B32"; x.fillText(d.getFullYear()+"년  "+(d.getMonth()+1)+"월  "+d.getDate()+"일",W/2,985);
+    x.font="46px Jua"; x.fillStyle="#4A3B32"; x.fillText(dayText(S.day),W/2,985);
     /* 재단 로고 */
     if(im.logo){ var lh=62,lw=lh*im.logo.width/im.logo.height; x.drawImage(im.logo,W/2-lw/2,1020,lw,lh); }
     /* 메달 */
@@ -1270,7 +1273,7 @@ function updateNav(){
   n.textContent=NEXT_LABEL[S.step]||"다음 ▶"; n.classList.toggle("dim",!canNext());
 }
 function go(step){
-  S.step=step; save();
+  S.step=step; if(step>0&&!S.day) S.day=todayStr(); save();
   document.querySelectorAll(".step").forEach(function(s){ s.classList.toggle("active",+s.dataset.step===step); });
   renderProgress(); updateNav(); window.scrollTo({top:0,behavior:"smooth"});
   if(step===1) paintQuiz();
