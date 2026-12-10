@@ -3,7 +3,7 @@
  */
 window.WELLY_CONFIG = {
   // ① 그림 서버(Cloudflare Worker) 주소. 예: "https://welly-image.이름.workers.dev"
-  IMAGE_API: "",
+  IMAGE_API: "https://welly-image.amwaykoreafoundation.workers.dev",
   // ② 결과 모으기(Apps Script 웹앱) 주소. 예: "https://script.google.com/macros/s/……/exec"
   SUBMIT_URL: ""
 };
