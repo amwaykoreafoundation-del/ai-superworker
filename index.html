@@ -258,6 +258,39 @@ header.top .fs{border:0;background:#fff;border-radius:12px;padding:6px 10px;font
 
 /* ===== 기기별 화면 맞춤 =====
    노트북·디벗(가로 1280~1920, 세로 640~1000) / 태블릿(가로 768~1366) / 작은 화면(세로 모드) */
+/* ===== AI 탐정 · 마무리 퀴즈 · 진도 기다리기 ===== */
+.detect{margin-top:16px}
+.detect h3{font-family:Jua;font-weight:400;font-size:26px;margin:0 0 4px;text-align:center}
+.detect .lead{text-align:center;font-size:17px;margin-bottom:14px}
+.linkwrap{position:relative;display:grid;grid-template-columns:1fr minmax(60px,140px) 1fr;align-items:center;max-width:860px;margin:0 auto}
+.linkwrap .lcol{grid-column:1;display:flex;flex-direction:column;gap:10px}
+.linkwrap .rcol{grid-column:3;display:flex;flex-direction:column;gap:18px}
+.linksvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lk{border:3px solid #CFE6F5;background:#fff;border-radius:16px;padding:10px 12px;font-size:17px;font-weight:700;color:var(--brown);text-align:left;display:flex;gap:8px;align-items:center;min-height:52px;cursor:pointer}
+.lk .k{font-size:13px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;flex:none}
+.lk.jb{font-family:Jua;font-weight:400;font-size:20px;min-height:64px}
+.lk.jb .e{font-size:28px}
+.lk.on{border-color:var(--coral);background:var(--peach)}
+.lk.linked{border-color:var(--teal)}
+.detect .msg{display:none;margin:14px auto 0;max-width:860px;background:var(--mint);border:2px solid var(--teal);border-radius:16px;padding:12px 16px;font-size:17px;line-height:1.6}
+.fakes{display:flex;flex-direction:column;gap:10px;max-width:860px;margin:0 auto}
+.fk{border:3px solid #CFE6F5;background:#fff;border-radius:16px;padding:12px 16px;font-size:18px;line-height:1.5;text-align:left;color:var(--brown);display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.fk .n{font-family:Jua;color:var(--purple);font-size:20px;flex:none}
+.fk.ok{border-color:#BFE3E0;background:#F6FBFB;opacity:.75}
+.fk.found{border-color:var(--coral);background:var(--peach)}
+.fk.found:after{content:"❌ 틀린 문장!";margin-left:auto;font-family:Jua;color:var(--pink);white-space:nowrap}
+.postq{display:flex;flex-direction:column;gap:14px;max-width:860px;margin:6px auto 0}
+.pq{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:16px 18px;border-top:6px solid var(--blue)}
+.pq:nth-child(2){border-top-color:var(--coral)} .pq:nth-child(3){border-top-color:var(--teal)}
+.pq .qt{font-family:Jua;font-size:22px;margin-bottom:10px}
+.pq .qt small{font-family:Pretendard,sans-serif;font-size:14px;color:#fff;background:var(--purple);border-radius:999px;padding:2px 10px;margin-right:6px;vertical-align:3px}
+.pq .opts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pq .opts2 button{border:3px solid #CFE6F5;background:var(--cream);border-radius:16px;padding:12px;font-size:18px;font-weight:700;color:var(--brown);min-height:56px}
+.pq .opts2 button.right{border-color:var(--teal);background:var(--mint)}
+.pq .opts2 button.wrong{border-color:var(--coral);background:var(--peach)}
+.pq .fb{font-size:16px;line-height:1.5;margin-top:8px;display:none}
+.waitbar{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--yellow);color:var(--brown);font-size:18px;font-weight:700;padding:12px 22px;border-radius:999px;box-shadow:var(--shadow);z-index:30;display:none;max-width:92vw;text-align:center}
+@media (max-width:700px){ .linkwrap{grid-template-columns:1fr 36px 1fr} .lk{font-size:15px;padding:8px} .lk.jb{font-size:17px} .pq .opts2{grid-template-columns:1fr} }
 @media (min-width:1000px){
   .chips{grid-template-columns:repeat(5,1fr)}
   #chipsT,#chipsG{grid-template-columns:repeat(4,1fr)}
@@ -328,8 +361,8 @@ header.top .fs{border:0;background:#fff;border-radius:12px;padding:6px 10px;font
       <h1 class="rainbow"><span>나</span><span>도</span> <span>A</span><span>I</span> <span>슈</span><span>퍼</span><span>워</span><span>커</span></h1>
       <div class="sub">AI로 그려 보는 나의 미래</div>
       <div class="agenda">
-        <div><b>1</b>디지털 리터러시</div><div><b>2</b>나를 알아보기</div><div><b>3</b>AI 상담실</div>
-        <div><b>4</b>AI 상상교실</div><div><b>5</b>오늘의 다짐</div><div><b>6</b>미래 카드·수료증</div>
+        <div><b>1</b>디지털 리터러시</div><div><b>2</b>나를 알아보기</div><div><b>3</b>AI 상담실·AI 탐정</div>
+        <div><b>4</b>AI 상상교실</div><div><b>5</b>다짐·마무리 퀴즈</div><div><b>6</b>미래 카드·수료증</div>
       </div>
     </div>
   </section>
@@ -482,7 +515,32 @@ header.top .fs{border:0;background:#fff;border-radius:12px;padding:6px 10px;font
       </div>
     </div>
   </section>
+
+  <!-- 11. AI 탐정 (AI 상담실 다음): 추천 이유 잇기 + AI가 틀린 곳 찾기 -->
+  <section class="step" data-step="11">
+    <div class="talk"><img class="kid" data-img="kimi_think" alt="" style="width:110px"><div class="bubble"><span class="say">AI의 답을 그대로 믿어도 될까? 이번엔 <b>AI 탐정</b>이 되어 꼼꼼히 살펴보자!</span></div></div>
+    <div class="card-box detect">
+      <h3>🔗 왜 이 직업이 나왔을까?</h3>
+      <div class="lead">내가 고른 것을 먼저 누르고, 그것과 <b>어울리는 직업</b>을 눌러 <b>줄로 이어</b> 봐!</div>
+      <div class="linkwrap" id="linkWrap"><div class="lcol" id="linkL"></div><svg class="linksvg" id="linkSvg" aria-hidden="true"></svg><div class="rcol" id="linkR"></div></div>
+      <div class="center"><button class="linkbtn" id="linkShow" type="button">💡 정답 보기</button></div>
+      <div class="msg" id="linkMsg"></div>
+    </div>
+    <div class="card-box detect">
+      <h3>🕵️ AI도 틀릴 수 있어!</h3>
+      <div class="lead">AI 키미가 <b id="fakeJob"></b> 직업을 설명했는데, <b>한 문장이 틀렸대!</b> 틀린 문장을 찾아 눌러 봐.</div>
+      <div class="fakes" id="fakeList"></div>
+      <div class="msg" id="fakeMsg"></div>
+    </div>
+  </section>
+
+  <!-- 12. 마무리 퀴즈 (오늘의 다짐 다음) -->
+  <section class="step" data-step="12">
+    <div class="talk"><img class="kid" data-img="welly_promise" alt=""><div class="bubble"><span class="say">카드를 만들기 전에 마지막 확인! 처음에 배운 <b>디지털 세상 약속</b>, 기억나니?</span></div></div>
+    <div class="postq" id="postQuiz"></div>
+  </section>
 </div>
+<div class="waitbar" id="waitBar">⏳ 잘했어요! 선생님이 <b>다음 단계</b>를 열어 줄 때까지 잠깐 기다려요.</div>
 
 <nav class="nav"><div class="in">
   <button class="btn sub" id="prevBtn">◀ 이전</button>
@@ -707,13 +765,19 @@ var LIT_QUIZ = [
 
 /* ===================== 상태 ===================== */
 var S = load() || fresh();
+(function(){ var f=fresh(); for(var k in f){ if(S[k]===undefined) S[k]=f[k]; } })(); /* 예전 저장본에 새 항목 채우기 */
 function fresh(){ return {step:0,nick:"",code:"",quiz:{},interests:[],talent:null,goal:null,ranked:null,page:0,shown:[],job:null,asked:false,
-  img:{who:"any",face:"smile",place:"work",style:"d3"}, gens:[], used:0, pick:null, drawing:null, pledge:null, sent:false}; }
+  img:{who:"any",face:"smile",place:"work",style:"d3"}, gens:[], used:0, pick:null, drawing:null, pledge:null, sent:false,
+  quizFirst:{}, chkKey:"", links:[], linkDone:false, fakeDone:false, fakeFirst:null, post:{}, postFirst:{}}; }
 function load(){ try{ var s=JSON.parse(localStorage.getItem(CONFIG.STORE_KEY)); return s&&s.img?s:null; }catch(e){ return null; } }
 function save(){ try{ localStorage.setItem(CONFIG.STORE_KEY, JSON.stringify(S)); }catch(e){ try{ S.drawing=null; localStorage.setItem(CONFIG.STORE_KEY, JSON.stringify(S)); }catch(e2){} } }
 
 var $ = function(id){ return document.getElementById(id); };
 var LAST_FLOW = 9;
+/* 화면 순서: 상담실(6) 다음에 AI 탐정(11), 다짐(8) 다음에 마무리 퀴즈(12) */
+var ORDER=[0,1,2,3,4,5,6,11,7,8,12,9,10];
+function ord(s){ return ORDER.indexOf(s); }
+var LAST_POS=ORDER.indexOf(9);
 
 function imgSrc(k){ return (window.IMG && IMG[k]) || ""; }
 document.querySelectorAll("[data-img]").forEach(function(el){ el.src = imgSrc(el.getAttribute("data-img")); });
@@ -726,8 +790,8 @@ function j(w,a,b){ return w+(hasJong(w)?a:b); }
 
 /* ===================== 진행 표시 ===================== */
 function renderProgress(){
-  var h=""; for(var i=1;i<=LAST_FLOW;i++){ h+='<div class="dot '+(i<S.step?"on":(i===S.step?"cur":""))+'"></div>'; }
-  $("progress").innerHTML=h; $("progress").style.visibility=(S.step>=1&&S.step<=LAST_FLOW)?"visible":"hidden";
+  var h="",cp=ord(S.step); for(var i=1;i<=LAST_POS;i++){ h+='<div class="dot '+(i<cp?"on":(i===cp?"cur":""))+'"></div>'; }
+  $("progress").innerHTML=h; $("progress").style.visibility=(cp>=1&&cp<=LAST_POS)?"visible":"hidden";
 }
 
 /* ===================== 1. 디지털 리터러시 퀴즈 ===================== */
@@ -742,7 +806,7 @@ function buildQuiz(){
   });
   paintQuiz();
 }
-function answer(i,v){ S.quiz[i]=v; save(); paintQuiz(); updateNav(); var ok=(LIT_QUIZ[i][1]===v); toast(ok?"딩동댕! 정답이에요 👏":"다시 생각해 볼까? 🤔"); if(quizDone()){ setTimeout(function(){ $("why").scrollIntoView({behavior:"smooth",block:"center"}); },300); } }
+function answer(i,v){ S.quiz[i]=v; if(S.quizFirst[i]===undefined) S.quizFirst[i]=(LIT_QUIZ[i][1]===v); save(); paintQuiz(); updateNav(); var ok=(LIT_QUIZ[i][1]===v); toast(ok?"딩동댕! 정답이에요 👏":"다시 생각해 볼까? 🤔"); if(quizDone()){ setTimeout(function(){ $("why").scrollIntoView({behavior:"smooth",block:"center"}); },300); } }
 function quizDone(){ return LIT_QUIZ.every(function(q,i){ return S.quiz[i]===q[1]; }); }
 function paintQuiz(){
   $("quiz").querySelectorAll(".q").forEach(function(d,i){
@@ -1043,6 +1107,116 @@ function showCard(){ $("cardImg").removeAttribute("src"); makeCard().then(functi
 function showCert(){ makeCert($("certName").value.trim()).then(function(c){ $("certImg").src=c.toDataURL("image/jpeg",0.92); }); }
 function download(url,name){ try{ var a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); toast("저장했어요! (안 되면 그림을 꾹 눌러 저장해요)"); }catch(e){ toast("그림을 꾹 눌러 저장해 주세요."); } }
 
+/* ===================== AI 탐정 ① 추천 이유 잇기 ===================== */
+function linkChoices(){
+  var a=S.interests.map(function(i){ return {k:"좋아해",t:INTERESTS[i][0],c:INTERESTS[i][1]}; });
+  a.push({k:"잘해",t:TALENTS[S.talent][0],c:TALENTS[S.talent][1]}); a.push({k:"하고 싶어",t:GOALS[S.goal][0],c:GOALS[S.goal][1]}); return a;
+}
+function canLink(l,r){ var c=linkChoices()[l].c, jc=JOBS[S.shown[r]][3]; return c.some(function(x){ return jc.indexOf(x)>=0; }); }
+function hasLink(l,r){ return S.links.some(function(p){ return p[0]===l&&p[1]===r; }); }
+var linkSel=null;
+function showDetect(){
+  var key=S.shown.join(",")+"|"+S.job;
+  if(S.chkKey!==key){ S.chkKey=key; S.links=[]; S.linkDone=false; S.fakeDone=false; S.fakeFirst=null; save(); }
+  linkSel=null; paintLinks(); buildFakes(); setTimeout(drawLinks,60);
+}
+function paintLinks(){
+  var L=$("linkL"),R=$("linkR"); L.innerHTML=""; R.innerHTML="";
+  linkChoices().forEach(function(o,l){ var b=document.createElement("button"); b.type="button"; b.className="lk"+(linkSel===l?" on":"")+(S.links.some(function(p){return p[0]===l;})?" linked":"");
+    b.innerHTML='<span class="k">'+o.k+'</span>'+o.t; b.onclick=function(){ linkSel=(linkSel===l)?null:l; paintLinks(); drawLinks(); }; L.appendChild(b); });
+  S.shown.forEach(function(ji,r){ var b=document.createElement("button"); b.type="button"; b.className="lk jb"+(S.links.some(function(p){return p[1]===r;})?" linked":"");
+    b.innerHTML='<span class="e">'+JOBS[ji][2]+'</span>'+JOBS[ji][1]; b.onclick=function(){ pickJobLink(r); }; R.appendChild(b); });
+  linkMsg();
+}
+function pickJobLink(r){
+  if(linkSel==null){ toast("왼쪽에서 내가 고른 것을 먼저 눌러 줘! 👈"); return; }
+  if(hasLink(linkSel,r)){ linkSel=null; paintLinks(); drawLinks(); return; }
+  if(canLink(linkSel,r)){ S.links.push([linkSel,r]); toast("딩동댕! 서로 어울려요 🔗"); checkLinks(); }
+  else toast("음, 이 둘은 서로 다른 분야야. 다시 이어 볼까? 🤔");
+  linkSel=null; save(); paintLinks(); drawLinks(); updateNav();
+}
+function linkable(r){ var n=linkChoices().length; for(var l=0;l<n;l++) if(canLink(l,r)) return true; return false; }
+function checkLinks(){ S.linkDone=S.shown.every(function(_,r){ return !linkable(r)||S.links.some(function(p){return p[1]===r;}); }); }
+function linkMsg(){
+  var m=$("linkMsg"); if(!S.linkDone){ m.style.display="none"; return; }
+  var lone=S.shown.filter(function(_,r){ return !linkable(r); }).map(function(ji){ return JOBS[ji][1]; });
+  m.innerHTML='👏 맞아! AI는 <b>내가 고른 것</b>을 보고 직업을 찾았어. 그래서 다른 것을 고르면 AI의 답도 달라져. <b>AI의 답은 내가 준 정보에서 나와요!</b>'+(lone.length?'<br>('+lone.join(", ")+'는 내가 고른 것과 바로 이어지진 않지만, AI가 새로운 분야도 보여 준 거야.)':'');
+  m.style.display="block";
+}
+function drawLinks(){
+  var svg=$("linkSvg"),w=$("linkWrap"); if(!svg||!w.offsetParent) return; var wb=w.getBoundingClientRect(),h="";
+  var lb=$("linkL").children, rb=$("linkR").children;
+  S.links.forEach(function(p){ var a=lb[p[0]],b=rb[p[1]]; if(!a||!b) return; var ar=a.getBoundingClientRect(), br=b.getBoundingClientRect();
+    var x1=ar.right-wb.left, y1=ar.top+ar.height/2-wb.top, x2=br.left-wb.left, y2=br.top+br.height/2-wb.top, mx=(x1+x2)/2;
+    h+='<path d="M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+x2+' '+y2+'" fill="none" stroke="#3AAFA9" stroke-width="4" stroke-linecap="round"/>'+
+       '<circle cx="'+x1+'" cy="'+y1+'" r="6" fill="#3AAFA9"/><circle cx="'+x2+'" cy="'+y2+'" r="6" fill="#3AAFA9"/>'; });
+  svg.innerHTML=h;
+}
+$("linkShow").onclick=function(){ var n=linkChoices().length; S.links=[]; for(var r=0;r<S.shown.length;r++) for(var l=0;l<n;l++) if(canLink(l,r)) S.links.push([l,r]);
+  checkLinks(); save(); paintLinks(); drawLinks(); updateNav(); };
+window.addEventListener("resize",function(){ if(S.step===11) drawLinks(); });
+
+/* ===================== AI 탐정 ② AI도 틀릴 수 있어 (다른 직업의 '하는 일'이 섞인 문장 찾기) ===================== */
+function fakeSet(){
+  var job=JOBS[S.job], n=JOBS.length, k=(S.job*37+11)%n;
+  while(job[3].indexOf(JOBS[k][3][0])>=0||k===S.job) k=(k+1)%n;
+  var right1=j(job[1],"은","는")+" "+job[4]+".", right2=j(job[1],"은","는")+" "+job[5]+(hasJong(job[5])?"을":"를")+" 배우면 좋아.";
+  var wrong=j(job[1],"은","는")+" "+JOBS[k][4]+".", wi=S.job%3, list=[right1,right2]; list.splice(wi,0,wrong);
+  return {list:list,wi:wi,other:JOBS[k][1]};
+}
+function buildFakes(){
+  var f=fakeSet(), box=$("fakeList"); $("fakeJob").textContent=JOBS[S.job][1]; box.innerHTML="";
+  f.list.forEach(function(t,i){ var b=document.createElement("button"); b.type="button"; b.className="fk"+(S.fakeDone&&i===f.wi?" found":"");
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span>'+t+'</span>';
+    b.onclick=function(){ if(S.fakeDone) return;
+      if(i===f.wi){ if(S.fakeFirst==null) S.fakeFirst=true; S.fakeDone=true; save(); buildFakes(); updateNav(); toast("찾았다! 🕵️ 정말 꼼꼼해요!"); }
+      else { if(S.fakeFirst==null) S.fakeFirst=false; save(); b.classList.add("ok"); toast("이건 맞는 말이야! 다시 찾아볼까? 🔍"); } };
+    box.appendChild(b); });
+  var m=$("fakeMsg");
+  if(S.fakeDone){ m.innerHTML='🎉 딩동댕! ‘'+f.other+'’'+(hasJong(f.other)?'이':'가')+' 하는 일이 섞여 있었어. 이렇게 <b>AI도 틀릴 수 있어요.</b> 그래서 AI의 답은 꼭 <b>한 번 더 확인</b>해요! <span style="color:var(--pink)">(약속 1. 판단하기)</span>'; m.style.display="block"; }
+  else m.style.display="none";
+}
+
+/* ===================== 마무리 퀴즈 (처음 배운 디지털 약속 다시 확인) ===================== */
+var POST_QUIZ=[
+  ["판단하기","인터넷이나 AI가 알려 준 정보는 모두 진짜일까?",["모두 진짜예요","틀릴 수도 있으니 확인해요"],1,"맞아! AI도 틀릴 수 있으니까 한 번 더 확인해요."],
+  ["활용하기","AI는 어떤 친구일까?",["무엇이든 정답만 말해 줘요","내가 잘 쓰면 도와주는 도구예요"],1,"맞아! AI는 정답이 아니라, 내가 잘 다루면 도와주는 도구예요."],
+  ["안전과 매너","AI에게 알려 주면 안 되는 것은?",["우리 집 주소","내가 좋아하는 색깔"],0,"맞아! 주소 같은 개인정보는 소중히 지켜요."]
+];
+function postDone(){ return POST_QUIZ.every(function(q,i){ return S.post[i]===q[3]; }); }
+function buildPost(){
+  var box=$("postQuiz"); box.innerHTML="";
+  POST_QUIZ.forEach(function(q,i){ var d=document.createElement("div"); d.className="pq";
+    d.innerHTML='<div class="qt"><small>약속 '+(i+1)+'. '+q[0]+'</small>'+q[1]+'</div><div class="opts2"></div><div class="fb"></div>';
+    var o=d.querySelector(".opts2"), fb=d.querySelector(".fb");
+    q[2].forEach(function(t,k){ var b=document.createElement("button"); b.type="button"; b.textContent=t;
+      if(S.post[i]===k) b.className=(k===q[3])?"right":"wrong";
+      b.onclick=function(){ S.post[i]=k; if(S.postFirst[i]===undefined) S.postFirst[i]=(k===q[3]); save(); toast(k===q[3]?"딩동댕! 정답이에요 👏":"다시 생각해 볼까? 🤔"); buildPost(); updateNav(); };
+      o.appendChild(b); });
+    if(S.post[i]===q[3]){ fb.textContent="⭕ "+q[4]; fb.style.display="block"; }
+    else if(S.post[i]!=null){ fb.textContent="앗! 처음에 배운 약속을 떠올려 볼까?"; fb.style.display="block"; }
+    box.appendChild(d); });
+}
+function scoreOf(first,n){ var c=0; for(var i=0;i<n;i++) if(first[i]===true) c++; return c+"/"+n; }
+
+/* ===================== 진도 맞추기 (선생님이 연 단계까지만 넘어갈 수 있음) =====================
+   PACE 0 = 자유 진행. 1~6 = 표지의 6단계 중 그 단계까지 열림. 서버에 닿지 않으면 막지 않음 */
+var PACE=0, STAGE_END={1:ord(2),2:ord(5),3:ord(11),4:ord(7),5:ord(12),6:ord(10)};
+function paceBlocked(){ return PACE>0&&STAGE_END[PACE]!=null&&ord(S.step)>=STAGE_END[PACE]&&ord(S.step)<LAST_POS; }
+function paintWait(){ var w=$("waitBar"); if(w) w.style.display=(paceBlocked()&&canNext())?"block":"none"; }
+function setPace(n){ n=+n||0; if(n===PACE) return; var opened=n>PACE&&paceBlockedWas(); PACE=n; paintWait(); if(opened) toast("선생님이 다음 단계를 열었어요! ▶"); }
+function paceBlockedWas(){ return paceBlocked(); }
+function pollPace(){
+  var next=function(){ setTimeout(pollPace, 20000+Math.random()*5000); };
+  if(!S.code||ord(S.step)>=LAST_POS){ next(); return; }
+  try{
+    if(window.google&&google.script&&google.script.run){ google.script.run.withSuccessHandler(function(r){ setPace(r); next(); }).withFailureHandler(next).getPace(S.code); return; }
+    if(CONFIG.SUBMIT_URL){ fetch(CONFIG.SUBMIT_URL+(CONFIG.SUBMIT_URL.indexOf("?")>=0?"&":"?")+"action=pace&code="+encodeURIComponent(S.code))
+      .then(function(r){ return r.json(); }).then(function(r){ if(r&&r.ok) setPace(r.pace); }).catch(function(){}).then(next); return; }
+  }catch(e){}
+  next();
+}
+
 /* ===================== 선생님께 보내기 ===================== */
 function submit(){
   if(S.sent&&!confirm("이미 보냈어요. 한 번 더 보낼까요?")) return;
@@ -1050,7 +1224,7 @@ function submit(){
   makeCard().then(function(c){
     var sm=document.createElement("canvas"); sm.width=720; sm.height=1000; sm.getContext("2d").drawImage(c,0,0,720,1000);
     var payload={code:S.code,nick:S.nick,interests:S.interests.map(function(i){return INTERESTS[i][0];}),talent:S.talent!=null?TALENTS[S.talent][0]:"",goal:S.goal!=null?GOALS[S.goal][0]:"",
-      recs:S.shown.map(function(i){return JOBS[i][1];}),job:S.job!=null?JOBS[S.job][1]:"",pledge:S.pledge!=null?PLEDGES[S.pledge][1]:"",card:sm.toDataURL("image/jpeg",0.82)};
+      recs:S.shown.map(function(i){return JOBS[i][1];}),job:S.job!=null?JOBS[S.job][1]:"",pledge:S.pledge!=null?PLEDGES[S.pledge][1]:"",pre:scoreOf(S.quizFirst,LIT_QUIZ.length),post:scoreOf(S.postFirst,POST_QUIZ.length),card:sm.toDataURL("image/jpeg",0.82)};
     function ok(){ S.sent=true; save(); btn.disabled=false; btn.textContent="✅ 선생님께 보냈어요"; toast("선생님께 잘 보냈어요! 👏"); }
     function fail(){ btn.disabled=false; btn.textContent="📮 선생님께 보내기"; toast("앗, 보내지 못했어요. 잠시 뒤 다시 눌러 주세요."); }
     if(window.google&&google.script&&google.script.run){ google.script.run.withSuccessHandler(function(r){(r&&r.ok)?ok():fail();}).withFailureHandler(fail).submitResult(payload); }
@@ -1081,16 +1255,18 @@ function canNext(){
     case 6: return S.job!=null;
     case 7: return (typeof S.pick==="number"&&!!S.gens[S.pick])||(S.pick==="draw"&&!!S.drawing);
     case 8: return S.pledge!=null;
+    case 11: return S.linkDone&&S.fakeDone;
+    case 12: return postDone();
     default: return false;
   }
 }
-var NEXT_LABEL={0:"시작하기 ▶",8:"카드 만들기 ✨"};
-var NEED={1:"⭕❌ 퀴즈를 모두 맞혀 주세요!",2:"별명과 반 코드를 써 주세요!",3:"좋아하는 것 3개를 골라 주세요!",4:"잘하는 것 1개를 골라 주세요!",5:"하고 싶은 것 1개를 골라 주세요!",6:"마음에 드는 직업을 하나 골라 주세요!",7:"AI 그림을 만들고 하나를 골라 주세요!",8:"오늘의 다짐을 하나 골라 주세요!"};
+var NEXT_LABEL={0:"시작하기 ▶",12:"카드 만들기 ✨"};
+var NEED={1:"⭕❌ 퀴즈를 모두 맞혀 주세요!",2:"별명과 반 코드를 써 주세요!",3:"좋아하는 것 3개를 골라 주세요!",4:"잘하는 것 1개를 골라 주세요!",5:"하고 싶은 것 1개를 골라 주세요!",6:"마음에 드는 직업을 하나 골라 주세요!",7:"AI 그림을 만들고 하나를 골라 주세요!",8:"오늘의 다짐을 하나 골라 주세요!",11:"줄 잇기와 틀린 문장 찾기를 모두 해 봐요!",12:"퀴즈 3문제를 모두 맞혀 주세요!"};
 function updateNav(){
   var n=$("nextBtn"),p=$("prevBtn");
-  p.style.visibility=(S.step>0&&S.step<=LAST_FLOW)?"visible":"hidden";
-  n.style.display=S.step>=LAST_FLOW?"none":"";
-  document.querySelector(".nav").style.display=S.step>=10?"none":"";
+  var cp=ord(S.step); p.style.visibility=(cp>0&&cp<=LAST_POS)?"visible":"hidden";
+  n.style.display=cp>=LAST_POS?"none":"";
+  document.querySelector(".nav").style.display=S.step===10?"none":""; paintWait();
   n.textContent=NEXT_LABEL[S.step]||"다음 ▶"; n.classList.toggle("dim",!canNext());
 }
 function go(step){
@@ -1102,9 +1278,13 @@ function go(step){
   if(step===7){ paintOpts(); renderThumbs(); buildStamps(); restoreDrawing(); if(typeof S.pick==="number") showGen(S.pick); else if(S.gens.length) showGen(S.gens.length-1); else { $("genImg").style.display="none"; $("frameEmpty").style.display=""; $("chooseBtn").style.display="none"; } }
   if(step===9){ showCard(); $("sendBtn").textContent=S.sent?"✅ 선생님께 보냈어요":"📮 선생님께 보내기"; }
   if(step===10) showCert();
+  if(step===11) showDetect();
+  if(step===12) buildPost();
 }
-$("nextBtn").onclick=function(){ if(!canNext()){ toast(NEED[S.step]||"조금 더 해 볼까요?"); return; } go(S.step+1); };
-$("prevBtn").onclick=function(){ if(S.step>0) go(S.step-1); };
+$("nextBtn").onclick=function(){ if(!canNext()){ toast(NEED[S.step]||"조금 더 해 볼까요?"); return; }
+  if(paceBlocked()){ paintWait(); toast("선생님이 다음 단계를 열어 줄 때까지 기다려요 ⏳"); return; }
+  go(ORDER[ord(S.step)+1]); };
+$("prevBtn").onclick=function(){ var p=ord(S.step); if(p>0) go(ORDER[p-1]); };
 $("askBtn").onclick=ask;
 $("moreBtn").onclick=function(){ S.page++; save(); showJobs(true); toast("다른 직업도 찾아봤어요!"); };
 $("sendBtn").onclick=submit;
@@ -1135,6 +1315,7 @@ function applyCode(c){ if(c){ S.code=c; $("code").value=c; $("codeField").style.
 try{ if(window.google&&google.script&&google.script.url){ google.script.url.getLocation(function(loc){ applyCode((loc.parameter&&loc.parameter.code)||""); updateNav(); }); }
      else { applyCode(new URLSearchParams(location.search).get("code")||""); } }catch(e){}
 go(S.step||0);
+setTimeout(pollPace, 1500+Math.random()*3000);
 </script>
 </body>
 </html>
