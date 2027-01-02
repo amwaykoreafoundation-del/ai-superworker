@@ -776,7 +776,7 @@ var PictureCard = (function(){
  * 저학년 직업 사전 100개 + 고학년 PT의 'AI 시대 새 직업'과 요즘 직업을 더했습니다.
  * [아이디, 직업명, 이모지, [분야(중요한 순서)], 하는 일, 배우면 좋은 것, AI와 함께라면, 새로운직업여부, 그림서버용 직업 아이디(없으면 아이디와 같음)]
  * '그림서버용 직업 아이디'는 그림 서버(worker.js)가 이미 아는 직업 중 가장 비슷한 것을 적습니다.
- * 분야 코드: game 게임 · art 그림 · story 글/이야기 · make 만들기 · media 영상/사진 · music 음악/춤
+ * 분야 코드: game 게임 · art 그림 · story 글/이야기 · make 만들기 · media 영상/사진 · music 음악·소리 · dance 춤
  *           sports 운동 · animal 동물 · food 요리 · science 과학 · tech 코딩/로봇/AI · nature 자연/환경
  *           people 친구/돕기 · speak 말하기/외국어 · business 돈/가게 · design 꾸미기/패션 · travel 여행
  *           public 공공/안전 · puzzle 문제해결/수학 · plan 계획/관리
@@ -803,9 +803,9 @@ var JOBS = [
  ["director","영화감독","🎥",["media","story","people"],"배우, 스태프와 함께 이야기를 영화로 만드는 일을 해","이야기 만들기와 여러 사람과 협동하기","AI로 장면을 미리 그려 보고 촬영 계획을 세워",0],
  ["travel_creator","여행 크리에이터","✈️",["travel","media"],"세계 여러 곳을 여행하며 영상과 사진으로 소개하는 일을 해","영상 찍기, 외국어, 호기심","AI로 여행 길을 짜고 자막을 여러 나라 말로 바꿔",0],
  ["singer","가수","🎤",["music","speak"],"노래를 불러 사람들에게 기쁨과 감동을 주는 일을 해","노래 연습과 무대에서 표현하는 힘","AI로 음정과 박자를 연습할 수 있어",0],
- ["dancer","안무가","💃",["music","sports"],"노래에 어울리는 멋진 춤 동작을 만들고 가르치는 일을 해","춤 실력과 음악을 느끼는 감각","AI가 춤 동작을 분석해서 더 멋진 동작을 찾아 줘",0],
+ ["dancer","안무가","💃",["dance","sports","music"],"노래에 어울리는 멋진 춤 동작을 만들고 가르치는 일을 해","춤 실력과 음악을 느끼는 감각","AI가 춤 동작을 분석해서 더 멋진 동작을 찾아 줘",0],
  ["composer","작곡가","🎹",["music","make","story"],"새로운 노래와 음악을 만드는 일을 해","악기 연주와 음악 공부","AI와 함께 여러 가지 멜로디를 만들어 보고 마음에 드는 걸 골라",0],
- ["musical","뮤지컬 배우","🎭",["music","speak","story"],"무대 위에서 노래하고 춤추고 연기하며 이야기를 들려주는 일을 해","노래, 춤, 연기, 발표하기","AI를 대사 연습 상대로 삼아 연습할 수 있어",0],
+ ["musical","뮤지컬 배우","🎭",["music","dance","speak"],"무대 위에서 노래하고 춤추고 연기하며 이야기를 들려주는 일을 해","노래, 춤, 연기, 발표하기","AI를 대사 연습 상대로 삼아 연습할 수 있어",0],
  ["athlete","운동선수","⚽",["sports","people"],"꾸준히 훈련해서 경기에 나가 실력을 펼치는 일을 해","체력, 끈기, 팀워크","AI가 내 자세를 분석해서 다치지 않고 더 잘하도록 도와줘",0],
  ["trainer","스포츠 트레이너","💪",["sports","people","plan"],"사람들이 건강하게 운동하도록 운동 방법을 알려 주는 일을 해","우리 몸에 대한 공부와 운동 계획 세우기","AI 기기로 심장 박동과 운동량을 확인해",0],
  ["sports_data","스포츠 데이터 분석가","📊",["sports","puzzle","tech"],"경기 기록을 분석해서 선수와 팀이 이길 수 있는 방법을 찾는 일을 해","수학, 컴퓨터, 스포츠를 좋아하는 마음","AI로 수많은 경기 기록을 빠르게 살펴봐",1],
@@ -933,7 +933,7 @@ var INTERESTS = [
  ["게임하기",["game"]],["유튜브 보기",["media"]],["숏폼 영상 보기",["media","speak"]],["친구들과 놀기",["people","sports"]],
  ["그림 그리기",["art"]],["캐릭터 만들기",["art","game"]],["만들기 활동",["make"]],["레고 조립",["make","tech"]],
  ["만화책 보기",["art","story"]],["웹툰 보기",["art","story"]],["노래 듣기",["music"]],["노래 부르기",["music","speak"]],
- ["춤추기",["music","sports"]],["축구·농구하기",["sports","people"]],["배드민턴·줄넘기",["sports"]],["강아지·고양이 돌보기",["animal"]],
+ ["춤추기",["dance","sports"]],["축구·농구하기",["sports","people"]],["배드민턴·줄넘기",["sports"]],["강아지·고양이 돌보기",["animal"]],
  ["자연 관찰하기",["nature","science"]],["과학 실험하기",["science","make"]],["과학 영상 보기",["science","media"]],["퀴즈 풀기",["puzzle","story"]],
  ["퍼즐 맞추기",["puzzle"]],["보드게임 하기",["puzzle","game"]],["요리하기",["food"]],["간식 만들기",["food","make"]],
  ["먹방 보기",["food","media"]],["사진 찍기",["media","art"]],["영상 찍기",["media"]],["영상 편집하기",["media","tech"]],
@@ -952,12 +952,12 @@ var TALENTS = [
  ["잘 들어 주기",["people"]],["관찰하기",["science","nature"]],["실험하기",["science","make"]],["아이디어 내기",["make","business"]],
  ["창의적으로 생각하기",["make","art"]],["디자인하기·꾸미기",["design","art"]],["사진 찍기",["media","art"]],["영상 찍고 편집하기",["media","tech"]],
  ["컴퓨터·타이핑",["tech"]],["코딩하기",["tech","puzzle"]],["게임 전략 세우기",["game","puzzle"]],["달리기·운동하기",["sports"]],
- ["축구·농구·배드민턴",["sports","people"]],["노래 부르기",["music"]],["춤추기",["music","sports"]],["요리하기",["food"]],
+ ["축구·농구·배드민턴",["sports","people"]],["노래 부르기",["music"]],["춤추기",["dance","sports"]],["요리하기",["food"]],
  ["정리정돈",["plan"]],["꾸준히 하기",["plan","sports"]],["동물 돌보기",["animal","nature"]]
 ];
 var GOALS = [
  ["유튜브 영상 만들기",["media","speak"]],["게임 만들기",["game","tech"]],["캐릭터 만들기",["art","game"]],["웹툰 그리기",["art","story"]],
- ["노래·댄스 배우기",["music"]],["운동 선수처럼 경기하기",["sports"]],["친구 많이 사귀기",["people"]],["발표 잘하기",["speak"]],
+ ["노래·댄스 배우기",["music","dance"]],["운동 선수처럼 경기하기",["sports"]],["친구 많이 사귀기",["people"]],["발표 잘하기",["speak"]],
  ["여행·캠핑 가기",["travel","nature"]],["요리·디저트 만들기",["food"]],["반려동물 키우기",["animal"]],["드론 날리기",["tech","travel"]],
  ["로봇 만들기",["tech","make","science"]],["코딩 배우기",["tech","puzzle"]],["AI로 그림 만들기",["art","tech"]],["영상 편집 배우기",["media","tech"]],
  ["사진 잘 찍기",["media","art"]],["나만의 브랜드·쇼핑몰 만들기",["business","design"]],["용돈 관리하기",["business","plan"]],["크리에이터 되기",["media","speak"]],
@@ -1151,7 +1151,7 @@ $("reason").addEventListener("input",function(e){ S.reason=e.target.value; save(
 var CHIP_GROUPS=[
   {t:"🎨 그리기·만들기·꾸미기", c:["art","make","design"]},
   {t:"🎮 게임·코딩·과학", c:["game","tech","puzzle","science"]},
-  {t:"🎵 음악·춤·운동", c:["music","sports"]},
+  {t:"🎵 음악·춤·운동", c:["music","dance","sports"]},
   {t:"📺 영상·책·말하기", c:["media","story","speak"]},
   {t:"🐶 동물·자연·요리·여행", c:["animal","nature","food","travel"]},
   {t:"🤝 친구·돕기·생활", c:["people","public","business","plan"]}
@@ -1214,7 +1214,7 @@ function rankList(mode){
   var sc=scoreAll(); sc.sort(function(a,b){ return (b.s-a.s)||(a.i-b.i); });
   var base=diversify(sc), gc=GOALS[S.goal][1];
   if(!base.slice(0,3).some(function(o){return JOBS[o.i][7];})){ for(var k=3;k<base.length;k++){ var J=JOBS[base[k].i];
-    if(J[7]&&base[k].s>=base[2].s*NEWJOB_TH&&J[3].some(function(c){return gc.indexOf(c)>=0;})){ var t=base.splice(k,1)[0]; base.splice(2,0,t); break; } } }
+    if(J[7]&&base[k].s>=base[2].s*NEWJOB_TH&&J[3].slice(0,2).some(function(c){return gc.indexOf(c)>=0;})){ var t=base.splice(k,1)[0]; base.splice(2,0,t); break; } } }
   if(mode==="rare"){ /* 흔하지 않은 직업: 'AI 시대 새 직업' 중에서, 내 선택과 이어지는 것 */
     var r=sc.filter(function(o){ return JOBS[o.i][7]&&o.hit>0; }); if(r.length<3) r=r.concat(sc.filter(function(o){ return JOBS[o.i][7]&&o.hit===0; }));
     return r.map(function(o){return o.i;}); }
