@@ -256,6 +256,14 @@ header.top .fs{border:0;background:#fff;border-radius:12px;padding:6px 10px;font
 .forow.right{border-color:var(--greenD);background:#F1F8EC}
 .forow.wrong{border-color:var(--pinkD);background:#FFF2EE}
 .forow .fb{flex-basis:100%;font-size:15px}
+.forow{position:relative}
+.forow .bt button{border:3px solid transparent;transition:transform .12s}
+.forow .bt button.sel{transform:scale(1.08);color:#fff}
+.forow .bt button.sel.fact{background:#2F7FD1}
+.forow .bt button.sel.opin{background:#8A5CD1}
+.forow .bt button.dim{opacity:.45}
+.forow.wrong .bt button.sel{border-color:#fff;box-shadow:0 0 0 3px var(--pinkD)}
+.forow.right:after{content:"✔ 정답!";position:absolute;top:-12px;right:14px;background:var(--greenD);color:#fff;font-family:Jua;font-size:15px;padding:2px 12px;border-radius:999px;transform:rotate(4deg);box-shadow:var(--shadow)}
 
 /* 10. AI 이미지 */
 .imgstep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
@@ -1361,7 +1369,8 @@ function foDone(){ return foSet().every(function(q,i){ return S.fo[i]===q[1]; })
 function buildFO(){
   var box=$("foList"); box.innerHTML="";
   foSet().forEach(function(q,i){ var d=document.createElement("div"); d.className="forow"+(S.fo[i]==null?"":(S.fo[i]===q[1]?" right":" wrong"));
-    d.innerHTML='<div class="t">“'+esc(q[0])+'”</div><div class="bt"><button type="button">📘 사실</button><button type="button">💬 의견</button></div><div class="fb"></div>';
+    var sel=S.fo[i]; function cl(v,k){ return k+(sel==null?"":(sel===v?" sel":" dim")); }
+    d.innerHTML='<div class="t">“'+esc(q[0])+'”</div><div class="bt"><button type="button" class="'+cl(0,"fact")+'">📘 사실</button><button type="button" class="'+cl(1,"opin")+'">💬 의견</button></div><div class="fb"></div>';
     var bs=d.querySelectorAll(".bt button"); [0,1].forEach(function(v){ bs[v].onclick=function(){ S.fo[i]=v; if(S.foFirst[i]===undefined) S.foFirst[i]=(v===q[1]); save(); toast(v===q[1]?"딩동댕! 👏":"다시 생각해 볼까? 🤔"); buildFO(); updateNav(); }; });
     var fb=d.querySelector(".fb"); if(S.fo[i]===q[1]) fb.textContent=(q[1]?"💬 ":"📘 ")+q[2]; else if(S.fo[i]!=null) fb.textContent="앗! 누가 확인해도 같은지 생각해 봐.";
     box.appendChild(d); });
